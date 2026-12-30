@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3b0d1d">
+  <title>Just For You | عالمنا الصغير</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+  <main>
+    <!-- شاشة كلمة السر -->
+    <section class="lock-screen" id="lockScreen">
+      <div class="lock-card">
+        <div class="envelope" id="envelope" aria-hidden="true">
+          <div class="envelope-flap"></div><div class="envelope-heart">♥</div>
+        </div>
+        <p class="eyebrow">A LITTLE SOMETHING</p>
+        <h1 class="script">just for you</h1>
+        <p class="lock-hint">عشان تدخلي عالم معمول مخصوص ليكي</p>
+        <label class="sr-only" for="passwordInput">كلمة السر</label>
+        <input id="passwordInput" type="password" placeholder="اكتبي كلمة السر هنا" autocomplete="off">
+        <button class="gold-button" id="unlockButton">افتحي المفاجأة <span>♥</span></button>
+        <p class="error-message" id="errorMessage" role="alert"></p>
+        <small>made with love, just for you</small>
+      </div>
+    </section>
+
+    <!-- شاشة انتظار رأس السنة: تظهر بعد كلمة السر وقبل فتح المفاجأة -->
+    <section class="countdown-screen hidden" id="countdownScreen">
+      <div class="countdown-card">
+        <div class="countdown-sparkle">✦　♡　✦</div>
+        <p class="eyebrow">A NEW YEAR, A NEW MEMORY</p>
+        <h1>المفاجأة لسه مستنياكي</h1>
+        <p class="countdown-message">كل حاجة حلوة مخبياها ليكي هتظهر مع أول ثانية في السنة الجديدة.</p>
+        <div class="new-year-label">2027 IS ALMOST HERE</div>
+        <div class="countdown-grid" aria-live="polite">
+          <div><strong id="countDays">00</strong><span>يوم</span></div>
+          <div><strong id="countHours">00</strong><span>ساعة</span></div>
+          <div><strong id="countMinutes">00</strong><span>دقيقة</span></div>
+          <div><strong id="countSeconds">00</strong><span>ثانية</span></div>
+        </div>
+        <div class="countdown-line"><span></span></div>
+        <p class="countdown-footnote">استني اللحظة.. يمكن السنة الجديدة تبدأ بأحلى مفاجأة ♥</p>
+      </div>
+    </section>
+
+    <!-- الموقع بعد حلول السنة الجديدة -->
+    <div class="site-content hidden" id="siteContent">
+      <header class="topbar">
+        <a class="brand" href="#home">our little world <span>♥</span></a>
+        <button class="music-toggle" id="musicToggle" aria-label="تشغيل أو إيقاف الموسيقى">♫</button>
+      </header>
+
+      <section class="hero section" id="home">
+        <p class="eyebrow">TO MY FAVOURITE PERSON</p>
+        <h2>الي اجمل حاجه في حياتي</h2>
+        <p class="hero-text">يمكن الكلام ميكفيش يوصف إنتِ غالية عندي قد إيه، بس عملتلك المكان الصغير ده عشان كل ما تدخليه تفتكري إن فيه قلب بيحبك.</p>
+        <a class="scroll-link" href="#letter">انزلي شوفي المفاجأة <span>↓</span></a>
+        <div class="hero-decoration">♡</div>
+      </section>
+
+      <section class="section letter-section" id="letter">
+        <div class="section-heading">
+          <span class="eyebrow">A LETTER FOR YOU</span>
+          <h2>جواب من قلبي</h2>
+        </div>
+        <article class="letter-paper">
+          <div class="paper-stamp">♥</div>
+          <p class="letter-date" id="todayDate"></p>
+          <h3>يا أجمل إنسانة،</h3>
+          <p id="letterText" class="letter-text"></p>
+          <p class="signature">بحبك.. دايمًا ♥</p>
+        </article>
+      </section>
+
+      <section class="section counter-section">
+        <span class="eyebrow">EVERY SECOND MATTERS</span>
+        <h2>حكايتنا بقالها</h2>
+        <div class="counter-grid">
+          <div><strong id="days">0</strong><span>يوم</span></div>
+          <div><strong id="hours">00</strong><span>ساعة</span></div>
+          <div><strong id="minutes">00</strong><span>دقيقة</span></div>
+          <div><strong id="seconds">00</strong><span>ثانية</span></div>
+        </div>
+        <p class="soft-note">وكل يوم فيهم ليه مكان خاص في قلبي.</p>
+      </section>
+
+      <section class="section memories-section" id="memories">
+        <div class="section-heading">
+          <span class="eyebrow">LITTLE PIECES OF US</span>
+          <h2>ذكريات بحبها</h2>
+          <p>كل صورة وراها حكاية.. وكل حكاية بتفكرني بيكي.</p>
+        </div>
+        <div class="photo-grid" id="photoGrid">
+          <button class="photo-card photo-one" data-photo="photos/photo1.jpg" data-caption="ذكرى مش ممكن أنساها">
+            <img src="photos/photo1.jpg" alt="ذكرى جميلة" onerror="this.style.display='none'"><span>ذكرى مش ممكن أنساها ♥</span>
+          </button>
+          <button class="photo-card photo-two" data-photo="photos/photo2.jpg" data-caption="ضحكتك أحلى تفصيلة">
+            <img src="photos/photo2.jpg" alt="لحظة جميلة" onerror="this.style.display='none'"><span>ضحكتك أحلى تفصيلة ♥</span>
+          </button>
+          <button class="photo-card photo-three" data-photo="photos/photo3.jpg" data-caption="هنا كنت مبسوط من قلبي">
+            <img src="photos/photo3.jpg" alt="ذكرى مميزة" onerror="this.style.display='none'"><span>هنا كنت مبسوط من قلبي ♥</span>
+          </button>
+          <button class="photo-card photo-four" data-photo="photos/photo4.jpg" data-caption="وأحلى أيام لسه جاية">
+            <img src="photos/photo4.jpg" alt="لحظة من الذكريات" onerror="this.style.display='none'"><span>وأحلى أيام لسه جاية ♥</span>
+          </button>
+        </div>
+        <p class="tiny-note">حط صوركم داخل مجلد photos وسمّيها photo1.jpg وphoto2.jpg وهكذا.</p>
+      </section>
+
+      <section class="section song-section" id="song">
+        <span class="eyebrow">OUR SPECIAL SONG</span>
+        <h2>أغنيتنا</h2>
+        <p class="soft-note">الأغنية اللي كل ما أسمعها تيجي إنتِ في بالي.</p>
+        <div class="record-player">
+          <div class="record" id="record"><div class="record-center">♥</div></div>
+          <p class="song-title" id="songTitle">your song here</p>
+          <p class="song-subtitle">the song that reminds me of you</p>
+          <label class="file-label" for="songFile">اختار الأغنية من جهازك ♫</label>
+          <input id="songFile" type="file" accept="audio/*" hidden>
+          <audio id="audioPlayer"></audio>
+          <div class="audio-controls">
+            <button id="playButton" aria-label="تشغيل الأغنية">▶</button>
+            <span id="audioStatus">اختار أغنيتكم عشان تبدأ</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reasons-section">
+        <span class="eyebrow">A THOUSAND LITTLE REASONS</span>
+        <h2>عارفة بحبك ليه؟</h2>
+        <p class="soft-note">اضغطي على القلب.. وكل مرة هتلاقي سبب جديد.</p>
+        <button class="reason-heart" id="reasonButton" aria-label="سبب جديد للحب">♥</button>
+        <p class="reason-text" id="reasonText">اضغطي هنا يا أجمل واحدة</p>
+      </section>
+
+      <section class="section secret-section">
+        <div class="secret-card">
+          <span class="eyebrow">A LITTLE SECRET</span>
+          <h2>فيه حاجة عايز أقولهالك..</h2>
+          <button class="outline-button" id="secretButton">افتحي رسالتي السرية ♥</button>
+          <p class="secret-message hidden" id="secretMessage">وسط كل الناس وكل الصدف، أنا ممتن إن طريقنا اتقابل. نفسي أفضل سبب صغير من أسباب ابتسامتك، وأكون جنبك في الأيام الحلوة والصعبة. إنتِ مش مجرد شخص بحبه.. إنتِ حكاية نفسي تكمل. ♥</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-heart">♥</div>
+        <h2 class="script">I'd choose you again, and again.</h2>
+        <p>اتعمل بكل الحب.. عشانك إنتِ.</p>
+        <a href="#home">ارجعي لأول الحكاية ↑</a>
+      </footer>
+    </div>
+  </main>
+
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة">
+    <button id="closeLightbox" aria-label="إغلاق">×</button>
+    <img id="lightboxImage" src="" alt="صورة من الذكريات">
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
